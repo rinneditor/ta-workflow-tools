@@ -35,7 +35,6 @@ Blender 5.2.1 独立后台验证通过六个脚本，含实际 PNG、MP4 和刚�
 
 1.2.5 移除侧边栏的帮助区域和教程按钮。
 
-基于 dance_workflow_tools 1.1.0 修改，原作者 ZCode。
 面板：3D 视图按 N → TA工具箱。已在 Blender 5.2.1 LTS 后台独立测试。
 保留旧版 API 分支，但没有在 Blender 3.6 / 4.x 上实测。
 

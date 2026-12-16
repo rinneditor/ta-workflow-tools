@@ -9,6 +9,7 @@
 [![Release](https://img.shields.io/github/v/release/rinneditor/ta-workflow-tools?label=Release&color=287f83&style=flat-square)](https://github.com/rinneditor/ta-workflow-tools/releases/latest)
 ![Blender 5.2.1 LTS](https://img.shields.io/badge/Blender-5.2.1%20LTS-e87d0d?style=flat-square&logo=blender&logoColor=white)
 ![中文界面](https://img.shields.io/badge/UI-简体中文-536789?style=flat-square)
+[![License MIT](https://img.shields.io/badge/License-MIT-287f83?style=flat-square)](LICENSE)
 
 **[下载最新版](https://github.com/rinneditor/ta-workflow-tools/releases/latest)**　·　[使用手册](ta_workflow_tools/README.md)　·　[反馈问题](https://github.com/rinneditor/ta-workflow-tools/issues)
 
@@ -77,6 +78,6 @@
 
 </details>
 
-## 项目来源
+## 许可证
 
-基于 **ZCode** 的 `dance_workflow_tools 1.1.0` 修改。更多操作细节见[使用手册](ta_workflow_tools/README.md)，[测试脚本](ta_workflow_tools/tests)请在独立工厂场景中运行。
+本项目采用 [MIT 许可证](LICENSE)。

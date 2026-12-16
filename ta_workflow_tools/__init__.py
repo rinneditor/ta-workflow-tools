@@ -20,7 +20,7 @@
 
 bl_info = {
     "name": "TA工具箱",
-    "author": "ZCode",
+    "author": "rinneditor",
     "version": (1, 3, 0),
     "blender": (3, 6, 0),
     "location": "3D视图 > 侧边栏(N面板) > TA工具箱",

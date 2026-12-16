@@ -39,6 +39,7 @@ jobs:
                   compile(path.read_bytes(), str(path), 'exec')
                   archive.write(path)
               archive.write(root / 'README.md')
+              archive.write('LICENSE', root / 'LICENSE')
           PY
       - name: Publish release
         env:

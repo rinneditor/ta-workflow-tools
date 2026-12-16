@@ -1,0 +1,51 @@
+name: Publish Blender add-on
+
+on:
+  push:
+    tags: ['v*.*.*']
+    branches: [main]
+    paths: ['.github/workflows/release.yml']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || (github.ref_type == 'tag' && github.ref_name) || 'v1.3.0' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          persist-credentials: false
+      - name: Package runtime files from the tagged source
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          python - <<'PY'
+          import ast, os, pathlib, zipfile
+          root = pathlib.Path('ta_workflow_tools')
+          tree = ast.parse((root / '__init__.py').read_text(encoding='utf-8'))
+          info = next(ast.literal_eval(node.value) for node in tree.body
+                      if isinstance(node, ast.Assign) and node.targets[0].id == 'bl_info')
+          version = '.'.join(map(str, info['version']))
+          assert os.environ['TAG'] == 'v' + version
+          with zipfile.ZipFile(f'{root}-{version}.zip', 'w', zipfile.ZIP_DEFLATED) as archive:
+              for path in sorted(root.glob('*.py')):
+                  compile(path.read_bytes(), str(path), 'exec')
+                  archive.write(path)
+              archive.write(root / 'README.md')
+          PY
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --verify-tag --title "TA工具箱 $TAG" --notes "在 Assets 中下载 ta_workflow_tools-${TAG#v}.zip，使用 Blender 的「从磁盘安装」启用插件。" "ta_workflow_tools-${TAG#v}.zip"
+          fi

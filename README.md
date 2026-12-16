@@ -2,11 +2,13 @@
 
 面向 Blender 游戏角色和舞蹈动画的中文工具箱。支持动作搜索、Rib 动作自动配对、批量合并、NLA 合并、动作裁剪与倒放、骨骼弹簧模拟、材质和贴图管理。
 
-**[下载 1.3.0 安装包](ta_workflow_tools-1.3.0.zip?raw=true)** · [详细使用说明](ta_workflow_tools/README.md)
+**[下载最新版本](https://github.com/rinneditor/ta-workflow-tools/releases/latest)** · [详细使用说明](ta_workflow_tools/README.md)
 
 ## 安装
 
-在 Blender 的编辑 → 偏好设置 → 插件中选择“从磁盘安装”，选取上方 ZIP 并启用 TA工具箱。选中骨架，在 3D 视图按 N 打开 TA工具箱。请使用上方插件包，GitHub 的 Code → Download ZIP 包含整个仓库。
+1. 在 Releases 的 Assets 中下载 `ta_workflow_tools-版本号.zip`。GitHub 自动生成的 Source code 压缩包包含整个仓库，不能直接安装。
+2. 在 Blender 的编辑 → 偏好设置 → 插件中选择“从磁盘安装”，选取插件 ZIP 并启用 TA工具箱。
+3. 选中骨架，在 3D 视图按 N 打开 TA工具箱。
 
 ## 兼容性
 

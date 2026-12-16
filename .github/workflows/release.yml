@@ -3,8 +3,6 @@ name: Publish Blender add-on
 on:
   push:
     tags: ['v*.*.*']
-    branches: [main]
-    paths: ['.github/workflows/release.yml']
   workflow_dispatch:
     inputs:
       tag:
@@ -19,7 +17,7 @@ jobs:
   release:
     runs-on: ubuntu-latest
     env:
-      TAG: ${{ inputs.tag || (github.ref_type == 'tag' && github.ref_name) || 'v1.3.0' }}
+      TAG: ${{ inputs.tag || github.ref_name }}
     steps:
       - uses: actions/checkout@v4
         with:

@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+*.blend*
+/*.zip
+!/ta_workflow_tools-1.3.0.zip
